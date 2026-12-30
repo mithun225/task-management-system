@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Task Management System</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div>
+      <h1>Task Management System</h1>
+      <p class="subtitle">Plan, filter, and persist personal tasks locally</p>
+    </div>
+    <button id="openAddBtn" type="button" class="btn btn-primary">+ Add Task</button>
+  </header>
+
+  <main class="container">
+    <section class="stats-grid" aria-label="Task summary">
+      <div class="stat-card">
+        <span class="stat-label">All</span>
+        <strong id="countAll">0</strong>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">To Do</span>
+        <strong id="countTodo">0</strong>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">In Progress</span>
+        <strong id="countProgress">0</strong>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Completed</span>
+        <strong id="countDone">0</strong>
+      </div>
+    </section>
+
+    <section class="filters-bar" aria-label="Search and filter tasks">
+      <input id="searchInput" type="search" placeholder="Search by title..." aria-label="Search by title" />
+      <select id="statusFilter" aria-label="Filter by status">
+        <option value="ALL">All Statuses</option>
+        <option value="To Do">To Do</option>
+        <option value="In Progress">In Progress</option>
+        <option value="Completed">Completed</option>
+      </select>
+      <select id="priorityFilter" aria-label="Filter by priority">
+        <option value="ALL">All Priorities</option>
+        <option value="Low">Low</option>
+        <option value="Medium">Medium</option>
+        <option value="High">High</option>
+      </select>
+      <button id="clearFiltersBtn" type="button" class="btn btn-secondary">Clear Filters</button>
+    </section>
+
+    <section id="formPanel" class="form-panel hidden" aria-label="Add or edit task">
+      <h2 id="formTitle">Add Task</h2>
+      <form id="taskForm" novalidate>
+        <div class="field">
+          <label for="titleInput">Title *</label>
+          <input id="titleInput" type="text" required placeholder="e.g., Revise DBMS notes" />
+          <small id="titleError" class="error-text"></small>
+        </div>
+
+        <div class="field">
+          <label for="descInput">Description</label>
+          <textarea id="descInput" rows="2" placeholder="Optional details..."></textarea>
+        </div>
+
+        <div class="grid-3">
+          <div class="field">
+            <label for="dueDateInput">Due Date</label>
+            <input id="dueDateInput" type="date" />
+          </div>
+          <div class="field">
+            <label for="priorityInput">Priority</label>
+            <select id="priorityInput">
+              <option value="Low">Low</option>
+              <option value="Medium" selected>Medium</option>
+              <option value="High">High</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="statusInput">Status</label>
+            <select id="statusInput">
+              <option value="To Do" selected>To Do</option>
+              <option value="In Progress">In Progress</option>
+              <option value="Completed">Completed</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">Save</button>
+          <button id="cancelFormBtn" type="button" class="btn btn-secondary">Cancel</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="taskList" class="task-list" aria-live="polite"></section>
+    <p id="feedbackBanner" class="feedback" role="status"></p>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
